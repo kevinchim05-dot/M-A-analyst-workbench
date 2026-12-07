@@ -1,0 +1,5 @@
+# Site-wide settings. Forks change these to brand their own copy.
+name: M&A Analyst Workbench
+tagline: AI-assisted M&A deal tracking and valuation
+repo_url: https://github.com/kevinchim05-dot/M-A-analyst-workbench
+disclaimer: Educational project. Not investment advice.

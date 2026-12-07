@@ -34,6 +34,42 @@ An AI-assisted M&A deal tracker and valuation workbench. Pick a real announced d
 | Storage | SQLite and JSON on Cloudflare R2 |
 | Automation | GitHub Actions |
 
+## Project structure
+
+```
+engine/       Python valuation models: pure Python + numpy, so they also run in the browser
+pipeline/     Weekly data job: SQLite database, seed loader, AI provider interface
+web/          Next.js static website
+config/       Sectors, AI providers, model defaults, site settings (edit these in your fork)
+data/         Curated seed deals (data/seed_deals.csv)
+tests/        pytest suite
+```
+
+## Run it locally
+
+**Python engine and pipeline:**
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest            # run the tests
+.venv/bin/workbench load-seed   # build data/generated/workbench.sqlite from the seed deals
+```
+
+**Website:**
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Copy `.env.example` to `.env` and fill in your own keys before running anything that calls an external API.
+
+## License
+
+[MIT](LICENSE). Fork it, use it, change the models.
+
 ## Disclaimer
 
 This is an educational project, not investment advice.

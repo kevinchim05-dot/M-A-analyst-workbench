@@ -1,0 +1,24 @@
+# Which AI provider and model handles each task.
+# Swap providers here without touching code. Check model names about once
+# a year, as providers retire old models. "gemini-flash-latest" is Google's
+# moving alias; pin a specific version from AI Studio if you want stable output.
+tasks:
+  screen:        # is this filing or news item an M&A event?
+    provider: gemini
+    model: gemini-flash-latest
+  extract:       # pull deal terms from filings into structured JSON
+    provider: gemini
+    model: gemini-flash-latest
+  signals:       # summarise recent business events for a company
+    provider: anthropic
+    model: claude-sonnet-5-5
+  memo:          # write the deal memo
+    provider: anthropic
+    model: claude-sonnet-5-5
+  sector_research:
+    provider: anthropic
+    model: claude-sonnet-5-5
+
+# Extracted numbers that differ from SEC XBRL figures by more than this
+# fraction are flagged "unverified".
+verification_tolerance: 0.01

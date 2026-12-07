@@ -1,0 +1,18 @@
+# Sectors the tracker covers. Forks can edit this list.
+# key: used in URLs and the database; name: shown on the site.
+sectors:
+  - key: tmt
+    name: TMT (Technology, Media, Telecom)
+  - key: energy
+    name: Energy, Power & Infrastructure
+  - key: financials
+    name: Financial Services & Fintech
+  - key: healthcare
+    name: Healthcare & Life Sciences
+  - key: industrials
+    name: Industrials, Manufacturing & Defense
+  - key: consumer
+    name: Consumer & Retail
+
+# Deals below this enterprise value (USD millions) are ignored by the weekly job.
+min_deal_value_usd_m: 500

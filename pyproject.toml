@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ma-analyst-workbench"
+version = "0.1.0"
+description = "AI-assisted M&A deal tracker and valuation workbench"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# The engine must stay Pyodide-compatible: pure Python + numpy only.
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# Only the weekly data pipeline needs these; the browser never loads them.
+pipeline = [
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+]
+dev = [
+    "ma-analyst-workbench[pipeline]",
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+workbench = "pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["engine*", "pipeline*"]
+
+[tool.setuptools.package-data]
+pipeline = ["db/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

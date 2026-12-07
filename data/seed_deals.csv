@@ -1,0 +1,6 @@
+slug,acquirer,acquirer_ticker,target,target_ticker,sector,announced_date,closed_date,status,workflow_stage,deal_value_usd_m,consideration,offer_price_per_share,source_url,verified
+microsoft-activision-blizzard,Microsoft,MSFT,Activision Blizzard,ATVI,tmt,2022-01-18,2023-10-13,completed,6,68700,cash,95.00,,false
+broadcom-vmware,Broadcom,AVGO,VMware,VMW,tmt,2022-05-26,2023-11-22,completed,6,61000,mixed,,,false
+pfizer-seagen,Pfizer,PFE,Seagen,SGEN,healthcare,2023-03-13,2023-12-14,completed,6,43000,cash,229.00,,false
+exxonmobil-pioneer,Exxon Mobil,XOM,Pioneer Natural Resources,PXD,energy,2023-10-11,2024-05-03,completed,6,59500,stock,,,false
+capital-one-discover,Capital One,COF,Discover Financial Services,DFS,financials,2024-02-19,2025-05-18,completed,6,35300,stock,,,false
