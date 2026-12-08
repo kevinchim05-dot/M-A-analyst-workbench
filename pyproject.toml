@@ -9,9 +9,11 @@ description = "AI-assisted M&A deal tracker and valuation workbench"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-# The engine must stay Pyodide-compatible: pure Python + numpy only.
+# The engine must stay Pyodide-compatible: pure Python, numpy and openpyxl
+# (all three ship as Pyodide packages).
 dependencies = [
     "numpy>=1.26",
+    "openpyxl>=3.1",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +26,7 @@ dev = [
     "ma-analyst-workbench[pipeline]",
     "pytest>=8.0",
     "ruff>=0.5",
+    "formulas>=1.2",  # recalculates exported workbooks in tests
 ]
 
 [project.scripts]
@@ -41,3 +44,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.lint.flake8-bugbear]
+# engine.Field wraps dataclasses.field (with a factory for list defaults),
+# so calling it in a dataclass default is the intended pattern.
+extend-immutable-calls = ["engine.base.Field", "engine.Field"]

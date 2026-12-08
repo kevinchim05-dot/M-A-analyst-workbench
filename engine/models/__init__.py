@@ -1,4 +1,6 @@
 """Built-in valuation models. Importing a module here registers its model.
 
-Phase 1 adds: dcf, comps, precedents, lbo, merger, sensitivity, football_field.
+To add your own model in a fork, create a module next to these and import it below.
 """
+
+from engine.models import comps, dcf, lbo, merger, precedents  # noqa: F401
